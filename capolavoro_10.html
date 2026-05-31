@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ogni Gesto Conta — La Forza di Soccorrere</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#03060f;
+  --white:#f0f4ff;
+  --blue:#1a8fff;
+  --blue2:#0055cc;
+  --yellow:#00c9a7;
+  --cyan:#00d4ff;
+  --muted:rgba(220,230,255,0.5);
+  --border:rgba(26,143,255,0.15);
+  --glow:0 0 40px rgba(26,143,255,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:14px;height:14px;background:var(--yellow);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:exclusion}
+#cur-ring{position:fixed;width:44px;height:44px;border:1.5px solid rgba(26,143,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .14s ease,top .14s ease}
+body.hovering #cur{width:54px;height:54px;background:var(--cyan)}
+
+/* ── PROGRESS ── */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--yellow));width:0%;z-index:1000;box-shadow:0 0 12px var(--cyan)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 52px}
+.nav-logo{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;color:rgba(220,230,255,.35);text-transform:uppercase}
+.nav-dots{display:flex;gap:10px}
+.ndot{width:7px;height:7px;border-radius:50%;background:rgba(220,230,255,.2);cursor:pointer;transition:background .3s,transform .35s,box-shadow .3s}
+.ndot.active{background:var(--yellow);transform:scale(1.5);box-shadow:0 0 10px var(--yellow)}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 52px 80px;overflow:hidden}
+
+/* ────────── HERO ────────── */
+#s0{flex-direction:column;justify-content:flex-end;padding-bottom:100px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 60%,rgba(0,80,200,.15) 0%,var(--bg) 70%)}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.35em;color:var(--cyan);text-transform:uppercase;margin-bottom:22px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,9.5vw,140px);font-weight:900;line-height:.9;letter-spacing:-.03em;position:relative}
+.hero-title .line1{color:var(--white)}
+.hero-title .line2{color:var(--blue);font-style:italic;display:block}
+.hero-title .line3{color:var(--yellow);display:block;font-size:.65em}
+.hero-sub{margin-top:36px;font-size:15px;color:var(--muted);max-width:460px;line-height:1.9}
+.hero-scroll{position:absolute;bottom:36px;left:52px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;color:rgba(220,230,255,.25);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.hero-scroll::after{content:'';display:block;width:0;height:1px;background:var(--blue);animation:grow 1.5s 1.4s forwards;box-shadow:0 0 6px var(--blue)}
+@keyframes grow{to{width:70px}}
+.hero-num{position:absolute;right:-10px;bottom:-40px;font-family:'Playfair Display',serif;font-size:280px;font-weight:900;color:rgba(26,143,255,.04);line-height:1;pointer-events:none;user-select:none}
+.ha{opacity:0;transform:translateY(36px);animation:fup .9s forwards}
+@keyframes fup{to{opacity:1;transform:translateY(0)}}
+
+/* ── COMMON ── */
+.s-inner{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.s-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.s-tag::before{content:'';display:block;width:28px;height:1px;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.s-num{position:absolute;right:0;top:50px;font-family:'Playfair Display',serif;font-size:clamp(100px,14vw,190px);font-weight:900;color:rgba(26,143,255,.045);line-height:1;pointer-events:none;user-select:none;z-index:0}
+.s-heading{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,72px);font-weight:700;line-height:1.03;letter-spacing:-.025em;margin-bottom:32px}
+.s-body{font-size:15px;line-height:1.95;color:var(--muted);max-width:680px}
+.s-body p+p{margin-top:16px}
+.s-body strong{color:var(--white);font-weight:500}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.bg-txt{position:absolute;font-family:'Playfair Display',serif;font-size:clamp(140px,22vw,320px);font-weight:900;color:rgba(26,143,255,.025);white-space:nowrap;pointer-events:none;user-select:none;will-change:transform;z-index:0}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.22s}.rv-d3{transition-delay:.36s}.rv-d4{transition-delay:.52s}
+
+/* ── SVG IMAGE CARDS ── */
+.img-card{position:relative;overflow:hidden;border:1px solid var(--border);cursor:pointer}
+.img-card svg{width:100%;height:320px;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .7s}
+.img-card:hover svg{transform:scale(1.06);filter:brightness(1.15) saturate(1.3)}
+.img-card-overlay{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(3,6,15,.9));display:flex;align-items:flex-end;padding:18px 20px;opacity:0;transition:opacity .4s}
+.img-card:hover .img-card-overlay{opacity:1}
+.img-cap{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+
+/* CODICI */
+.codici{display:flex;flex-direction:column;gap:0;margin-top:24px;border:1px solid var(--border)}
+.codice{display:flex;align-items:center;gap:16px;padding:15px 20px;border-bottom:1px solid var(--border);font-size:13px;color:rgba(220,230,255,.6);cursor:pointer;transition:background .3s,padding-left .35s,color .3s;user-select:none;position:relative;overflow:hidden}
+.codice:last-child{border-bottom:none}
+.codice::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .3s,box-shadow .3s}
+.codice:hover{background:rgba(26,143,255,.07);padding-left:28px;color:var(--white)}
+.codice:hover::after{background:var(--c-col);box-shadow:0 0 12px var(--c-col)}
+.codice-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;transition:box-shadow .35s}
+.codice:hover .codice-dot{box-shadow:0 0 14px 4px var(--c-col)}
+.codice-name{flex:1}
+.codice-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;padding:3px 10px;border:1px solid;border-radius:2px;opacity:.6;transition:opacity .3s}
+.codice:hover .codice-badge{opacity:1}
+.codice.pulse .codice-dot{animation:dpulse .5s ease}
+@keyframes dpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.8)}}
+
+/* ────────── SECTION 2: PASSIONE ────────── */
+#s2{background:var(--bg)}
+.s2-img-wrap{position:sticky;top:120px}
+.s2-img-wrap svg{width:100%;height:480px;border:1px solid var(--border);transition:filter .7s;display:block}
+.s2-img-wrap:hover svg{filter:brightness(1.1) saturate(1.2)}
+.pcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:32px}
+.pcard{padding:26px 22px;border:1px solid var(--border);background:rgba(26,143,255,.03);cursor:pointer;transition:background .4s,border-color .4s,transform .35s;position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,143,255,.1),transparent);opacity:0;transition:opacity .4s}
+.pcard:hover{background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.4);transform:translateY(-5px)}
+.pcard:hover::before{opacity:1}
+.pcard-ico{font-size:26px;margin-bottom:12px;display:block}
+.pcard-t{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--white);margin-bottom:8px}
+.pcard-d{font-size:12px;color:var(--muted);line-height:1.7}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;margin:40px 0;position:relative;z-index:2}
+.ticker{display:flex;width:max-content;animation:tick 24s linear infinite}
+.t-item{font-family:'Playfair Display',serif;font-size:20px;font-style:italic;color:rgba(220,230,255,.2);padding:0 36px;white-space:nowrap}
+.t-item span{color:var(--yellow);font-style:normal}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ────────── SECTION 3: IPPOCRATE ────────── */
+#s3{background:linear-gradient(170deg,var(--bg) 50%,#030912)}
+.ipp-imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:44px}
+.ipp-img{position:relative;overflow:hidden;cursor:pointer}
+.ipp-img svg{width:100%;height:210px;display:block;filter:grayscale(80%) brightness(.65);transition:filter .6s,transform .8s}
+.ipp-img:hover svg{filter:grayscale(0%) brightness(1);transform:scale(1.07)}
+.ipp-lbl{position:absolute;bottom:10px;left:12px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(220,230,255,.4);transition:color .3s}
+.ipp-img:hover .ipp-lbl{color:var(--cyan)}
+
+.q-block{border-left:2px solid transparent;padding:26px 30px;border-bottom:1px solid var(--border);transition:border-left-color .4s,background .4s,padding-left .35s;cursor:default;position:relative}
+.q-block:hover{border-left-color:var(--cyan);background:rgba(0,212,255,.04);padding-left:40px}
+.q-num{position:absolute;top:22px;right:20px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(26,143,255,.25)}
+.q-text{font-family:'Playfair Display',serif;font-size:clamp(16px,2vw,21px);font-style:italic;line-height:1.65;color:var(--white);margin-bottom:10px}
+.q-author{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;color:var(--cyan);text-transform:uppercase}
+
+/* ────────── SECTION 4: CIVICA ────────── */
+#s4{background:linear-gradient(150deg,var(--bg) 60%,#030a18)}
+.art-card{border:1px solid rgba(26,143,255,.35);padding:32px;position:relative;margin-top:28px;transition:border-color .4s,box-shadow .4s;cursor:default}
+.art-card:hover{border-color:var(--blue);box-shadow:0 0 30px rgba(26,143,255,.12)}
+.art-card-label{position:absolute;top:-10px;left:20px;background:var(--bg);padding:0 12px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.stats-row{display:flex;gap:2px;margin-top:28px}
+.sbox{flex:1;padding:22px 16px;background:rgba(26,143,255,.04);border:1px solid var(--border);text-align:center;cursor:pointer;transition:background .35s,transform .35s,border-color .35s;position:relative;overflow:hidden}
+.sbox:hover{background:rgba(26,143,255,.1);transform:translateY(-4px);border-color:rgba(26,143,255,.4)}
+.sbox::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .35s;box-shadow:0 0 8px var(--blue)}
+.sbox:hover::after{transform:scaleX(1)}
+.sbox-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--blue);line-height:1}
+.sbox-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;color:rgba(220,230,255,.35);text-transform:uppercase;margin-top:5px}
+.s4-imgs{display:grid;grid-template-columns:1fr;gap:3px}
+.s4-img-svg{width:100%;height:210px;display:block;filter:saturate(.5) brightness(.6);border:1px solid var(--border);transition:filter .6s,transform .5s;cursor:pointer}
+.s4-img-svg:hover{filter:saturate(1.1) brightness(.9);transform:scale(1.02)}
+
+/* ────────── SECTION 5: FUTURO ────────── */
+#s5{background:var(--bg);padding-bottom:120px}
+.futuro-big{font-family:'Playfair Display',serif;line-height:.92;letter-spacing:-.03em}
+.fw{display:block;font-size:clamp(58px,9vw,130px);font-weight:900}
+.fw.w{color:var(--white)}
+.fw.b{color:var(--blue);font-style:italic}
+.fw.y{color:var(--yellow)}
+.fw.sm{font-size:clamp(18px,3vw,38px);font-weight:400;font-style:italic;color:var(--muted);margin-top:10px}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start}
+.img-stack{position:relative;height:460px}
+.img-stack-svg{position:absolute;border:1px solid var(--border);transition:transform .6s cubic-bezier(.16,1,.3,1),filter .5s,box-shadow .5s}
+.fi1{width:68%;height:54%;top:0;left:0;filter:saturate(.55) brightness(.7)}
+.fi2{width:63%;height:54%;bottom:0;right:0;filter:saturate(.55) brightness(.7)}
+.img-stack:hover .fi1{transform:rotate(-2.5deg) scale(1.05);filter:saturate(1.1) brightness(.9);box-shadow:0 0 40px rgba(26,143,255,.2)}
+.img-stack:hover .fi2{transform:rotate(2deg) scale(1.05);filter:saturate(1.1) brightness(.9);box-shadow:0 0 40px rgba(0,201,167,.15)}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--border);align-items:flex-start;transition:background .3s,padding-left .3s}
+.tl:hover{background:rgba(26,143,255,.04);padding-left:8px}
+.tl-d{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;transition:box-shadow .4s}
+.tl:hover .tl-d{box-shadow:0 0 12px 3px currentColor}
+.tl-yr{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;color:rgba(220,230,255,.28);margin-bottom:4px}
+.tl-tx{font-size:13px;color:rgba(220,230,255,.65);line-height:1.65}
+
+/* GLOWING FINAL LINE */
+.final-cta{margin-top:48px;padding:28px 32px;border:1px solid rgba(0,201,167,.3);position:relative;cursor:pointer;transition:border-color .4s,box-shadow .4s}
+.final-cta:hover{border-color:var(--yellow);box-shadow:0 0 40px rgba(0,201,167,.15)}
+.final-cta-text{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--yellow);line-height:1.6}
+.final-cta-sub{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;color:rgba(0,201,167,.5);text-transform:uppercase;margin-top:10px}
+
+/* ── FLOATING PARTICLES ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.p{position:absolute;border-radius:50%;animation:pfloat linear infinite;opacity:0}
+@keyframes pfloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.3}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 52px;display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(220,230,255,.18);text-transform:uppercase}
+
+/* MOBILE */
+@media(max-width:768px){
+  .two-col,.final-grid,.ipp-imgs,.pcard-grid{grid-template-columns:1fr;gap:36px}
+  section{padding:90px 22px 60px}
+  nav{padding:16px 22px}
+  .hero-num,.s-num,.bg-txt,.hero-scroll{display:none}
+  .img-stack{height:260px}
+}
+
+/* SCANLINE EFFECT */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.015) 2px,rgba(0,0,0,.015) 4px);pointer-events:none;z-index:9996}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="prog"></div>
+
+<nav>
+  <div class="nav-dots" id="navDots"></div>
+  <div class="nav-logo">Ogni Gesto Conta · La Forza di Soccorrere</div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="s0">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1800 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.18">
+      <defs>
+        <radialGradient id="hg1" cx="40%" cy="55%" r="55%"><stop offset="0%" stop-color="#1a8fff" stop-opacity=".5"/><stop offset="100%" stop-color="#03060f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hg2" cx="80%" cy="30%" r="40%"><stop offset="0%" stop-color="#00c9a7" stop-opacity=".3"/><stop offset="100%" stop-color="#03060f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1800" height="900" fill="#03060f"/>
+      <ellipse cx="500" cy="420" rx="600" ry="400" fill="url(#hg1)"/>
+      <ellipse cx="1400" cy="220" rx="400" ry="320" fill="url(#hg2)"/>
+      <!-- cross symbol -->
+      <g opacity=".12" transform="translate(1200,380)">
+        <rect x="-18" y="-70" width="36" height="140" rx="8" fill="#00d4ff"/>
+        <rect x="-70" y="-18" width="140" height="36" rx="8" fill="#00d4ff"/>
+      </g>
+      <g opacity=".07" transform="translate(320,600)">
+        <rect x="-10" y="-40" width="20" height="80" rx="4" fill="#00c9a7"/>
+        <rect x="-40" y="-10" width="80" height="20" rx="4" fill="#00c9a7"/>
+      </g>
+      <!-- ECG line -->
+      <polyline points="0,500 200,500 260,500 280,350 300,650 320,500 380,500 420,500 440,420 460,580 480,500 900,500 920,500 940,380 960,620 980,500 1200,500 1220,460 1240,540 1260,500 1800,500" stroke="#1a8fff" stroke-width="2" fill="none" opacity=".25"/>
+    </svg>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="bg-txt" style="bottom:-70px;left:-30px" data-px=".3">SOCCORSO</div>
+  <div style="position:relative;z-index:2">
+    <p class="hero-eyebrow ha" style="animation-delay:.3s">Capolavoro · Esperienze Extrascolastiche</p>
+    <h1 class="hero-title ha" style="animation-delay:.5s">
+      <span class="line1">Ogni Gesto</span>
+      <span class="line2">Conta:</span>
+      <span class="line3">la Forza di Soccorrere</span>
+    </h1>
+    <p class="hero-sub ha" style="animation-delay:.85s">Dalla sala del 118 al Giuramento di Ippocrate: un percorso tra scienza, umanità e vocazione medica.</p>
+  </div>
+  <div class="hero-scroll ha" style="animation-delay:1.3s">Scroll per scoprire</div>
+  <div class="hero-num">01</div>
+</section>
+
+<!-- ══════════════════ PCTO ══════════════════ -->
+<section id="s1">
+  <div class="bg-txt" style="top:40px;right:-60px" data-px=".2">PCTO</div>
+  <div class="s-num">01</div>
+  <div class="s-inner">
+    <div class="two-col">
+      <div>
+        <p class="s-tag rv">Il Percorso</p>
+        <h2 class="s-heading rv rv-d1" style="color:var(--white)">PCTO — <span style="color:var(--blue);font-style:italic">Dentro<br>l'Ospedale</span></h2>
+        <div class="s-body rv rv-d2">
+          <p>Durante il terzo anno ho partecipato al percorso PCTO in collaborazione con strutture sanitarie del territorio. Un'esperienza <strong>formativa sotto ogni punto di vista</strong>, tanto pratico quanto umano.</p>
+          <p>Abbiamo compreso il funzionamento di un ospedale dall'interno: reparti, flussi del Pronto Soccorso, procedure di triage. La <strong>comunicazione rapida e precisa</strong> tra medici e infermieri si è rivelata il cuore pulsante di ogni emergenza.</p>
+          <p style="margin-top:14px">Fin dai primi incontri ci è stato illustrato come ogni reparto funzioni come un <strong>ingranaggio di un sistema preciso</strong>: dall'accettazione alle degenze ordinarie, fino alla terapia intensiva.</p>
+        </div>
+        <!-- SVG: Pronto Soccorso -->
+        <div class="img-card rv rv-d3" style="margin-top:28px">
+          <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:320px;display:block;transition:transform .8s,filter .7s">
+            <defs>
+              <linearGradient id="ps1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#030a1a"/><stop offset="100%" stop-color="#051428"/></linearGradient>
+              <radialGradient id="ps2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a8fff" stop-opacity=".15"/><stop offset="100%" stop-color="#030a1a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="800" height="320" fill="url(#ps1)"/>
+            <rect width="800" height="320" fill="url(#ps2)"/>
+            <!-- building outline -->
+            <rect x="80" y="80" width="640" height="200" rx="4" fill="none" stroke="#1a8fff" stroke-width="1.5" stroke-opacity=".3"/>
+            <!-- windows -->
+            <g fill="none" stroke="#1a8fff" stroke-width="1" stroke-opacity=".4">
+              <rect x="110" y="110" width="50" height="35" rx="2"/><rect x="180" y="110" width="50" height="35" rx="2"/>
+              <rect x="250" y="110" width="50" height="35" rx="2"/><rect x="320" y="110" width="50" height="35" rx="2"/>
+              <rect x="390" y="110" width="50" height="35" rx="2"/><rect x="460" y="110" width="50" height="35" rx="2"/>
+              <rect x="530" y="110" width="50" height="35" rx="2"/><rect x="600" y="110" width="50" height="35" rx="2"/>
+              <rect x="110" y="165" width="50" height="35" rx="2"/><rect x="180" y="165" width="50" height="35" rx="2"/>
+              <rect x="250" y="165" width="50" height="35" rx="2"/><rect x="390" y="165" width="50" height="35" rx="2"/>
+              <rect x="460" y="165" width="50" height="35" rx="2"/><rect x="530" y="165" width="50" height="35" rx="2"/>
+              <rect x="600" y="165" width="50" height="35" rx="2"/>
+            </g>
+            <!-- door -->
+            <rect x="310" y="220" width="80" height="60" rx="2" fill="none" stroke="#00c9a7" stroke-width="1.5" stroke-opacity=".5"/>
+            <!-- cross -->
+            <g transform="translate(350,45)">
+              <rect x="-8" y="-22" width="16" height="44" rx="4" fill="#00c9a7" opacity=".8"/>
+              <rect x="-22" y="-8" width="44" height="16" rx="4" fill="#00c9a7" opacity=".8"/>
+            </g>
+            <!-- glow dot -->
+            <circle cx="350" cy="45" r="30" fill="#00c9a7" opacity=".06"/>
+            <!-- floor line -->
+            <line x1="60" y1="280" x2="740" y2="280" stroke="#1a8fff" stroke-width="1" stroke-opacity=".2"/>
+            <!-- label -->
+            <text x="400" y="305" text-anchor="middle" font-family="monospace" font-size="9" fill="#00d4ff" opacity=".5" letter-spacing="3">PRONTO SOCCORSO · ORGANIZZAZIONE REPARTI</text>
+          </svg>
+          <div class="img-card-overlay"><div class="img-cap">Pronto Soccorso · Organizzazione reparti</div></div>
+        </div>
+      </div>
+      <div>
+        <!-- SVG: Ambulanza 118 -->
+        <div class="img-card rv rv-d2">
+          <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:320px;display:block;transition:transform .8s,filter .7s">
+            <defs>
+              <linearGradient id="am1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#030e20"/><stop offset="100%" stop-color="#040c1a"/></linearGradient>
+            </defs>
+            <rect width="800" height="320" fill="url(#am1)"/>
+            <!-- ambulance body -->
+            <rect x="120" y="140" width="400" height="110" rx="8" fill="#0a1a30" stroke="#1a8fff" stroke-width="1.5" stroke-opacity=".5"/>
+            <!-- cab -->
+            <rect x="480" y="165" width="120" height="85" rx="6" fill="#0a1a30" stroke="#1a8fff" stroke-width="1.5" stroke-opacity=".5"/>
+            <!-- windshield -->
+            <rect x="490" y="172" width="85" height="45" rx="3" fill="#00d4ff" opacity=".12" stroke="#00d4ff" stroke-width="1" stroke-opacity=".3"/>
+            <!-- stripe -->
+            <rect x="120" y="168" width="360" height="18" fill="#1a8fff" opacity=".18"/>
+            <!-- cross on side -->
+            <g transform="translate(270,195)">
+              <rect x="-9" y="-26" width="18" height="52" rx="4" fill="#00c9a7" opacity=".7"/>
+              <rect x="-26" y="-9" width="52" height="18" rx="4" fill="#00c9a7" opacity=".7"/>
+            </g>
+            <!-- 118 text -->
+            <text x="390" y="205" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#1a8fff" opacity=".6" letter-spacing="4">118</text>
+            <!-- wheels -->
+            <circle cx="200" cy="255" r="28" fill="none" stroke="#1a8fff" stroke-width="2" stroke-opacity=".5"/>
+            <circle cx="200" cy="255" r="14" fill="#1a8fff" opacity=".15"/>
+            <circle cx="430" cy="255" r="28" fill="none" stroke="#1a8fff" stroke-width="2" stroke-opacity=".5"/>
+            <circle cx="430" cy="255" r="14" fill="#1a8fff" opacity=".15"/>
+            <circle cx="530" cy="255" r="24" fill="none" stroke="#1a8fff" stroke-width="2" stroke-opacity=".5"/>
+            <circle cx="530" cy="255" r="12" fill="#1a8fff" opacity=".15"/>
+            <!-- siren lights -->
+            <rect x="210" y="135" width="50" height="14" rx="4" fill="#00c9a7" opacity=".5"/>
+            <rect x="270" y="135" width="50" height="14" rx="4" fill="#1a8fff" opacity=".5"/>
+            <!-- road -->
+            <line x1="60" y1="285" x2="740" y2="285" stroke="#1a8fff" stroke-width="1" stroke-opacity=".2"/>
+            <line x1="60" y1="285" x2="740" y2="285" stroke="#00c9a7" stroke-width="1" stroke-opacity=".1" stroke-dasharray="30,20"/>
+            <text x="400" y="308" text-anchor="middle" font-family="monospace" font-size="9" fill="#00d4ff" opacity=".5" letter-spacing="3">AMBULANZA 118 · PROCEDURE OPERATIVE</text>
+          </svg>
+          <div class="img-card-overlay"><div class="img-cap">Ambulanza 118 · Procedure operative</div></div>
+        </div>
+
+        <div class="codici rv rv-d3">
+          <div class="codice" style="--c-col:#e0e0e0">
+            <div class="codice-dot" style="background:#e0e0e0"></div>
+            <span class="codice-name">Codice Bianco</span>
+            <span class="codice-badge" style="border-color:#e0e0e0;color:#e0e0e0">Non urgente</span>
+          </div>
+          <div class="codice" style="--c-col:#4caf50">
+            <div class="codice-dot" style="background:#4caf50"></div>
+            <span class="codice-name">Codice Verde</span>
+            <span class="codice-badge" style="border-color:#4caf50;color:#4caf50">Poco urgente</span>
+          </div>
+          <div class="codice" style="--c-col:#00c9a7">
+            <div class="codice-dot" style="background:#00c9a7"></div>
+            <span class="codice-name">Codice Giallo</span>
+            <span class="codice-badge" style="border-color:#00c9a7;color:#00c9a7">Urgente</span>
+          </div>
+          <div class="codice" style="--c-col:#ff3b3b">
+            <div class="codice-dot" style="background:#ff3b3b"></div>
+            <span class="codice-name">Codice Rosso</span>
+            <span class="codice-badge" style="border-color:#ff3b3b;color:#ff3b3b">Emergenza</span>
+          </div>
+        </div>
+        <div class="s-body rv rv-d4" style="margin-top:20px;font-size:13px">
+          <p>La parte più emozionante: le <strong>manovre di salvataggio</strong> su manichini. Ogni secondo conta. Questa consapevolezza ha trasformato per sempre il mio modo di guardare la medicina.</p>
+          <p style="margin-top:14px">Eseguire queste tecniche sotto la supervisione di professionisti esperti mi ha fatto capire con chiarezza quanto <strong>ogni gesto abbia un peso reale</strong>. Non era un esercizio teorico: era la simulazione di una vita da salvare. La sequenza del massaggio cardiaco, il ritmo preciso delle compressioni, il coordinamento con la ventilazione — ogni dettaglio impresso nella memoria.</p>
+          <p style="margin-top:14px">Capire la logica dietro ogni codice ha cambiato il mio modo di vedere <strong>un'ambulanza che passa a sirene spiegate</strong>: dietro quell'urgenza c'è un sistema di persone addestrate, protocolli condivisi e una catena di decisioni rapide che può significare la differenza tra la vita e la morte.</p>
+          <p style="margin-top:14px;cursor:pointer;color:var(--cyan);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px" onclick="document.getElementById('modal-codici').style.display='flex'">→ Scopri i codici di intervento del 118</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PASSIONE ══════════════════ -->
+<section id="s2">
+  <div class="bg-txt" style="bottom:-10px;left:-40px" data-px=".25">SCIENZE</div>
+  <div class="s-num">02</div>
+  <div class="s-inner">
+    <div class="two-col">
+      <div>
+        <!-- SVG: Biologia / DNA -->
+        <div class="s2-img-wrap rv">
+          <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:480px;border:1px solid var(--border);display:block;transition:filter .7s">
+            <defs>
+              <linearGradient id="bio1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#030a1a"/><stop offset="100%" stop-color="#051220"/></linearGradient>
+              <radialGradient id="bio2" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#1a8fff" stop-opacity=".08"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <rect width="600" height="480" fill="url(#bio1)"/>
+            <rect width="600" height="480" fill="url(#bio2)"/>
+            <!-- DNA double helix -->
+            <g stroke-width="2" fill="none">
+              <!-- left strand -->
+              <path d="M200,30 C240,80 160,130 200,180 C240,230 160,280 200,330 C240,380 160,430 200,460" stroke="#1a8fff" stroke-opacity=".7"/>
+              <!-- right strand -->
+              <path d="M400,30 C360,80 440,130 400,180 C360,230 440,280 400,330 C360,380 440,430 400,460" stroke="#00c9a7" stroke-opacity=".7"/>
+              <!-- rungs -->
+              <line x1="213" y1="55" x2="387" y2="55" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="187" y1="100" x2="413" y2="100" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="175" y1="145" x2="425" y2="145" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="185" y1="190" x2="415" y2="190" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="207" y1="235" x2="393" y2="235" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="213" y1="280" x2="387" y2="280" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="187" y1="325" x2="413" y2="325" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="175" y1="370" x2="425" y2="370" stroke="#00d4ff" stroke-opacity=".3"/>
+              <line x1="185" y1="415" x2="415" y2="415" stroke="#00d4ff" stroke-opacity=".3"/>
+            </g>
+            <!-- node dots -->
+            <circle cx="200" cy="180" r="6" fill="#1a8fff" opacity=".8"/>
+            <circle cx="400" cy="180" r="6" fill="#00c9a7" opacity=".8"/>
+            <circle cx="200" cy="330" r="6" fill="#1a8fff" opacity=".8"/>
+            <circle cx="400" cy="330" r="6" fill="#00c9a7" opacity=".8"/>
+            <!-- label -->
+            <text x="300" y="470" text-anchor="middle" font-family="monospace" font-size="9" fill="#00d4ff" opacity=".4" letter-spacing="3">DNA · BIOLOGIA · VITA</text>
+            <!-- floating molecules -->
+            <circle cx="80" cy="120" r="5" fill="#00c9a7" opacity=".4"/>
+            <circle cx="90" cy="140" r="3" fill="#1a8fff" opacity=".4"/>
+            <line x1="80" y1="120" x2="90" y2="140" stroke="#00d4ff" stroke-opacity=".3"/>
+            <circle cx="520" cy="300" r="5" fill="#00c9a7" opacity=".4"/>
+            <circle cx="508" cy="318" r="3" fill="#1a8fff" opacity=".4"/>
+            <line x1="520" y1="300" x2="508" y2="318" stroke="#00d4ff" stroke-opacity=".3"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <p class="s-tag rv">La Vocazione</p>
+        <h2 class="s-heading rv rv-d1">La <span style="color:var(--yellow);font-style:italic">Passione</span><br>per la Vita</h2>
+        <div class="s-body rv rv-d2">
+          <p>La curiosità per il corpo umano mi accompagna da sempre. Da piccolo mi perdevo nella lettura di libri di biologia, affascinato dall'equilibrio <strong>straordinariamente fragile</strong> e al tempo stesso robusto che governa ogni cellula.</p>
+          <p>La medicina non è soltanto una professione: <strong>è una finestra sul mistero dell'esistenza.</strong></p>
+          <p style="margin-top:14px">Le scienze, in ogni loro forma, mi hanno sempre attratto: dalla biochimica all'anatomia, che rivela l'architettura del corpo, fino alla fisiologia, che descrive il ritmo del cuore e il respiro dei polmoni. <strong>Ogni disciplina è un tassello di un puzzle magnifico</strong>, e più lo studio, più ne comprendo la vastità e la bellezza.</p>
+          <p style="margin-top:14px">Biologia, anatomia e scienze naturali non sono per me semplici materie scolastiche: sono <strong>passioni autentiche</strong> che danno significato all'intero percorso di studi. Ho sentito il peso reale della responsabilità che si assume chi ha scelto di dedicare la propria vita alla cura degli altri.</p>
+        </div>
+        <div class="pcard-grid rv rv-d3">
+          <div class="pcard"><span class="pcard-ico">🔬</span><div class="pcard-t">Biologia</div><div class="pcard-d">Cellule, organi e sistemi in equilibrio miracoloso.</div></div>
+          <div class="pcard"><span class="pcard-ico">🫀</span><div class="pcard-t">Anatomia</div><div class="pcard-d">L'architettura segreta del corpo umano.</div></div>
+          <div class="pcard"><span class="pcard-ico">🧠</span><div class="pcard-t">Neurologia</div><div class="pcard-d">La mente: il capolavoro assoluto.</div></div>
+          <div class="pcard"><span class="pcard-ico">💊</span><div class="pcard-t">Fisiologia</div><div class="pcard-d">Il ritmo del cuore, il respiro dei polmoni.</div></div>
+        </div>
+        <div class="s-body rv rv-d4" style="margin-top:28px">
+          <p>Questo PCTO ha trasformato la mia passione da <strong>astratta a concreta</strong>: ho toccato con mano la responsabilità di chi cura le persone. La neurologia rappresenta per me la frontiera più affascinante della medicina moderna — un territorio ancora in gran parte inesplorato.</p>
+        </div>
+        <div class="ticker-wrap rv rv-d4">
+          <div class="ticker">
+            <span class="t-item">Biologia <span>·</span></span><span class="t-item">Anatomia <span>·</span></span><span class="t-item">Neurologia <span>·</span></span><span class="t-item">Fisiologia <span>·</span></span><span class="t-item">Biochimica <span>·</span></span><span class="t-item">Immunologia <span>·</span></span><span class="t-item">Farmacologia <span>·</span></span>
+            <span class="t-item">Biologia <span>·</span></span><span class="t-item">Anatomia <span>·</span></span><span class="t-item">Neurologia <span>·</span></span><span class="t-item">Fisiologia <span>·</span></span><span class="t-item">Biochimica <span>·</span></span><span class="t-item">Immunologia <span>·</span></span><span class="t-item">Farmacologia <span>·</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ IPPOCRATE ══════════════════ -->
+<section id="s3">
+  <div class="bg-txt" style="top:50px;right:-80px" data-px=".15">IPPOCRATE</div>
+  <div class="s-num">03</div>
+  <div class="s-inner">
+    <p class="s-tag rv">Etica Medica</p>
+    <h2 class="s-heading rv rv-d1">Il <span style="color:var(--cyan);font-style:italic">Giuramento</span><br>di Ippocrate</h2>
+    <div class="s-body rv rv-d1" style="margin-bottom:36px;max-width:900px">
+      <p>Il <strong>15 maggio di quest'anno</strong> ho avuto il privilegio di assistere alla cerimonia del Giuramento di Ippocrate, sia per il <strong>vecchio ordinamento</strong> che per il <strong>nuovo ordinamento</strong>. Un momento di rara intensità: vedere i neolaureati in Medicina pronunciare quelle parole antiche — la stessa promessa che voglio fare un giorno — mi ha dato la certezza definitiva di aver scelto la strada giusta.</p>
+    </div>
+    <div class="ipp-imgs rv rv-d2">
+      <!-- SVG 1: Cura del paziente -->
+      <div class="ipp-img">
+        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:210px;display:block">
+          <rect width="400" height="210" fill="#040d1c"/>
+          <rect x="100" y="60" width="200" height="110" rx="6" fill="#071828" stroke="#1a8fff" stroke-width="1" stroke-opacity=".4"/>
+          <!-- bed -->
+          <rect x="110" y="120" width="180" height="30" rx="3" fill="#0a2040" stroke="#1a8fff" stroke-opacity=".3" stroke-width="1"/>
+          <rect x="120" y="85" width="160" height="40" rx="3" fill="#1a8fff" opacity=".08"/>
+          <!-- person -->
+          <circle cx="200" cy="100" r="14" fill="none" stroke="#00d4ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <line x1="200" y1="114" x2="200" y2="150" stroke="#00d4ff" stroke-width="1.5" stroke-opacity=".4"/>
+          <line x1="180" y1="130" x2="220" y2="130" stroke="#00d4ff" stroke-width="1.5" stroke-opacity=".4"/>
+          <!-- heart symbol -->
+          <path d="M190,68 C190,63 198,60 200,66 C202,60 210,63 210,68 C210,74 200,80 200,80 C200,80 190,74 190,68Z" fill="#00c9a7" opacity=".6"/>
+          <text x="200" y="205" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".4" letter-spacing="2">CURA DEL PAZIENTE</text>
+        </svg>
+        <div class="ipp-lbl">Cura del paziente</div>
+      </div>
+      <!-- SVG 2: Ricerca -->
+      <div class="ipp-img">
+        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:210px;display:block">
+          <rect width="400" height="210" fill="#040d1c"/>
+          <!-- microscope silhouette -->
+          <ellipse cx="200" cy="170" rx="50" ry="8" fill="#1a8fff" opacity=".15"/>
+          <rect x="188" y="100" width="24" height="65" rx="3" fill="#0a2040" stroke="#1a8fff" stroke-opacity=".4" stroke-width="1.2"/>
+          <rect x="175" y="130" width="50" height="12" rx="3" fill="#1a8fff" opacity=".2"/>
+          <rect x="183" y="80" width="34" height="30" rx="3" fill="#0a2040" stroke="#00d4ff" stroke-opacity=".4" stroke-width="1.2"/>
+          <rect x="190" y="60" width="20" height="28" rx="2" fill="#1a8fff" opacity=".25"/>
+          <circle cx="200" cy="52" r="10" fill="none" stroke="#00d4ff" stroke-width="1.5" stroke-opacity=".6"/>
+          <!-- data lines -->
+          <g stroke="#00c9a7" stroke-width="1" stroke-opacity=".3">
+            <line x1="260" y1="60" x2="320" y2="60"/>
+            <line x1="260" y1="80" x2="300" y2="80"/>
+            <line x1="260" y1="100" x2="310" y2="100"/>
+          </g>
+          <text x="200" y="205" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".4" letter-spacing="2">RICERCA E SCIENZA</text>
+        </svg>
+        <div class="ipp-lbl">Ricerca e scienza</div>
+      </div>
+      <!-- SVG 3: Etica -->
+      <div class="ipp-img">
+        <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:210px;display:block">
+          <rect width="400" height="210" fill="#040d1c"/>
+          <!-- glow background -->
+          <radialGradient id="eg1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c9a7" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <ellipse cx="200" cy="105" rx="130" ry="90" fill="url(#eg1)"/>
+          <!-- scales of justice — thick, bright -->
+          <!-- central pole -->
+          <rect x="196" y="30" width="8" height="140" rx="3" fill="#1a8fff" opacity=".85"/>
+          <!-- horizontal bar -->
+          <rect x="110" y="72" width="180" height="6" rx="3" fill="#1a8fff" opacity=".85"/>
+          <!-- left chain -->
+          <rect x="127" y="78" width="4" height="38" rx="2" fill="#00d4ff" opacity=".7"/>
+          <!-- right chain -->
+          <rect x="269" y="78" width="4" height="38" rx="2" fill="#00d4ff" opacity=".7"/>
+          <!-- left pan -->
+          <path d="M100,116 Q129,130 158,116" stroke="#00c9a7" stroke-width="3" fill="none" opacity=".9"/>
+          <ellipse cx="129" cy="116" rx="29" ry="6" fill="#00c9a7" opacity=".25"/>
+          <!-- right pan -->
+          <path d="M242,116 Q271,130 300,116" stroke="#00c9a7" stroke-width="3" fill="none" opacity=".9"/>
+          <ellipse cx="271" cy="116" rx="29" ry="6" fill="#00c9a7" opacity=".25"/>
+          <!-- top decoration -->
+          <circle cx="200" cy="28" r="10" fill="#00c9a7" opacity=".9"/>
+          <line x1="196" y1="170" x2="170" y2="182" stroke="#1a8fff" stroke-width="3" stroke-opacity=".7"/>
+          <line x1="204" y1="170" x2="230" y2="182" stroke="#1a8fff" stroke-width="3" stroke-opacity=".7"/>
+          <rect x="160" y="180" width="80" height="8" rx="3" fill="#1a8fff" opacity=".6"/>
+          <text x="200" y="205" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".7" letter-spacing="2">ETICA E UMANITÀ</text>
+        </svg>
+        <div class="ipp-lbl">Etica e umanità</div>
+      </div>
+    </div>
+    <div class="rv rv-d2">
+      <div class="q-block"><span class="q-num">I</span><p class="q-text">«Userò il trattamento per aiutare i malati secondo le mie capacità e il mio giudizio, e mai lo userò per nuocere o fare torto.»</p><p class="q-author">Ippocrate di Coo — V sec. a.C.</p></div>
+      <div class="q-block"><span class="q-num">II</span><p class="q-text">«Dove vi è amore per l'arte della medicina, vi è anche amore per l'umanità.»</p><p class="q-author">Ippocrate</p></div>
+      <div class="q-block"><span class="q-num">III</span><p class="q-text">«Il medico deve avere l'aspetto di una persona sana, poiché chi non è capace di prendersi cura della propria salute non è in grado di prendersi cura di quella degli altri.»</p><p class="q-author">Ippocrate</p></div>
+    </div>
+    <div class="s-body rv rv-d3" style="margin-top:32px;max-width:800px">
+      <p>Queste parole mi commuovono e sono la spinta per il mio futuro. Il prossimo anno mi iscriverò alla <strong>Facoltà di Medicina e Chirurgia</strong>. Non un piano improvvisato, ma una vocazione. Ciò che mi affascina di più è la <strong>mente umana</strong> — il capolavoro assoluto del corpo.</p>
+      <p style="margin-top:16px">Ippocrate di Coo, vissuto nel V secolo a.C., è considerato il <strong>padre della medicina</strong> occidentale. Il suo contributo più duraturo non è stato scientifico nel senso moderno, ma etico: ha separato la medicina dalla superstizione e dalla religione, fondandola sull'osservazione e sul ragionamento. Il Giuramento che porta il suo nome è ancora oggi il simbolo più potente del <strong>patto tra medico e umanità</strong>.</p>
+      <p style="margin-top:16px">Assistere alla cerimonia del 15 maggio — vedere i neolaureati pronunciare quelle parole antiche per la prima volta — mi ha dato la certezza definitiva: <strong>quella promessa la voglio fare anch'io.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CIVICA ══════════════════ -->
+<section id="s4">
+  <div class="bg-txt" style="bottom:10px;left:-30px" data-px=".2">DIRITTO</div>
+  <div class="s-num">04</div>
+  <div class="s-inner">
+    <p class="s-tag rv">Educazione Civica</p>
+    <h2 class="s-heading rv rv-d1">Salute:<br><span style="color:var(--blue);font-style:italic">un Diritto</span><br>Fondamentale</h2>
+    <div class="two-col">
+      <div>
+        <div class="s-body rv rv-d2">
+          <p>La salute, sancita dall'<strong>art. 32 della Costituzione</strong>, è un diritto fondamentale dell'individuo e un interesse della collettività. Imparare il primo soccorso significa diventare cittadini più responsabili.</p>
+          <p style="margin-top:14px">Il Codice Penale, all'<strong>art. 593</strong>, punisce l'omissione di soccorso. Volontariato, Croce Rossa, 118: espressioni di una <strong>società che non lascia indietro nessuno</strong>.</p>
+          <p style="margin-top:14px">L'educazione civica ci insegna che siamo parte di una comunità e che ogni persona ha il <strong>dovere morale — e in certi casi giuridico —</strong> di intervenire in caso di pericolo. La punibilità dell'omissione di soccorso non è solo una norma: è il riconoscimento esplicito che <strong>l'indifferenza può uccidere</strong> quanto la malattia stessa.</p>
+          <p style="margin-top:14px">Partecipare a questo PCTO mi ha reso profondamente consapevole di questa rete di solidarietà collettiva — e mi ha convinto, più di qualsiasi libro, che <strong>curare gli altri è la forma più alta di umanità.</strong></p>
+        </div>
+        <div class="art-card rv rv-d3">
+          <div class="art-card-label">Art. 32 · Costituzione Italiana</div>
+          <p class="s-body" style="font-size:14px;line-height:1.85;color:var(--muted)">«La Repubblica tutela la salute come fondamentale diritto dell'individuo e interesse della collettività, e garantisce cure gratuite agli indigenti.»</p>
+        </div>
+        <div class="stats-row rv rv-d4">
+          <div class="sbox"><div class="sbox-num">118</div><div class="sbox-lbl">Emergenze</div></div>
+          <div class="sbox"><div class="sbox-num">593</div><div class="sbox-lbl">Art. C.P.</div></div>
+          <div class="sbox"><div class="sbox-num">32</div><div class="sbox-lbl">Art. Cost.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="s4-imgs rv rv-d2">
+          <!-- SVG: Volontariato -->
+          <svg class="s4-img-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="210" fill="#040d1c"/>
+            <!-- hands holding heart -->
+            <g transform="translate(300,105)">
+              <path d="M-60,20 C-80,0 -80,-30 -50,-30 C-30,-30 -20,-15 0,-10 C20,-15 30,-30 50,-30 C80,-30 80,0 60,20 L0,60 Z" fill="none" stroke="#1a8fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M-20,-5 C-20,-18 -10,-24 0,-18 C10,-24 20,-18 20,-5 C20,8 0,20 0,20 C0,20 -20,8 -20,-5Z" fill="#00c9a7" opacity=".6"/>
+            </g>
+            <!-- people silhouettes -->
+            <g opacity=".4">
+              <circle cx="120" cy="80" r="16" fill="none" stroke="#00d4ff" stroke-width="1.2"/>
+              <path d="M105,96 C105,116 135,116 135,96" fill="none" stroke="#00d4ff" stroke-width="1.2"/>
+              <circle cx="480" cy="80" r="16" fill="none" stroke="#00d4ff" stroke-width="1.2"/>
+              <path d="M465,96 C465,116 495,116 495,96" fill="none" stroke="#00d4ff" stroke-width="1.2"/>
+            </g>
+            <text x="300" y="200" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".4" letter-spacing="3">VOLONTARIATO · SOLIDARIETÀ</text>
+          </svg>
+          <!-- SVG: Primo soccorso -->
+          <svg class="s4-img-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" style="margin-top:3px">
+            <rect width="600" height="210" fill="#040d1c"/>
+            <!-- first aid kit -->
+            <rect x="210" y="50" width="180" height="120" rx="8" fill="#071828" stroke="#1a8fff" stroke-opacity=".5" stroke-width="1.5"/>
+            <rect x="260" y="40" width="80" height="20" rx="4" fill="#1a8fff" opacity=".3" stroke="#1a8fff" stroke-opacity=".4" stroke-width="1"/>
+            <!-- cross -->
+            <g transform="translate(300,110)">
+              <rect x="-10" y="-30" width="20" height="60" rx="4" fill="#00c9a7" opacity=".8"/>
+              <rect x="-30" y="-10" width="60" height="20" rx="4" fill="#00c9a7" opacity=".8"/>
+            </g>
+            <circle cx="300" cy="110" r="45" fill="#00c9a7" opacity=".05"/>
+            <text x="300" y="200" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".4" letter-spacing="3">PRIMO SOCCORSO · INTERVENTO</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FUTURO ══════════════════ -->
+<section id="s5">
+  <div class="bg-txt" style="bottom:-40px;right:-60px" data-px=".2">FUTURO</div>
+  <div class="s-num">05</div>
+  <div class="s-inner">
+    <p class="s-tag rv">Il Prossimo Capitolo</p>
+    <div class="futuro-big rv rv-d1">
+      <span class="fw w">Il mio</span>
+      <span class="fw w">futuro è</span>
+      <span class="fw b">Medicina</span>
+      <span class="fw sm">Facoltà di Medicina e Chirurgia</span>
+    </div>
+    <div class="final-grid rv rv-d2">
+      <div>
+        <div class="img-stack">
+          <!-- SVG fi1: studente medicina -->
+          <svg class="img-stack-svg fi1" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="280" fill="#040d1c"/>
+            <defs><radialGradient id="st1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#1a8fff" stop-opacity=".12"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <rect width="500" height="280" fill="url(#st1)"/>
+            <!-- book/stethoscope -->
+            <rect x="130" y="70" width="160" height="120" rx="4" fill="#071828" stroke="#1a8fff" stroke-opacity=".4" stroke-width="1.2"/>
+            <rect x="140" y="82" width="140" height="8" rx="2" fill="#1a8fff" opacity=".2"/>
+            <rect x="140" y="100" width="120" height="6" rx="2" fill="#1a8fff" opacity=".15"/>
+            <rect x="140" y="114" width="130" height="6" rx="2" fill="#1a8fff" opacity=".12"/>
+            <rect x="140" y="128" width="100" height="6" rx="2" fill="#1a8fff" opacity=".1"/>
+            <!-- stethoscope -->
+            <path d="M300,100 C340,100 360,130 340,160 C320,185 290,185 275,160" fill="none" stroke="#00c9a7" stroke-width="2" stroke-opacity=".6"/>
+            <circle cx="268" cy="155" r="12" fill="none" stroke="#00c9a7" stroke-width="2" stroke-opacity=".6"/>
+            <circle cx="268" cy="155" r="5" fill="#00c9a7" opacity=".4"/>
+            <circle cx="300" cy="96" r="5" fill="#00c9a7" opacity=".5"/>
+            <circle cx="320" cy="92" r="5" fill="#00c9a7" opacity=".5"/>
+            <text x="250" y="265" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".35" letter-spacing="2">STUDENTE DI MEDICINA</text>
+          </svg>
+          <!-- SVG fi2: laboratorio -->
+          <svg class="img-stack-svg fi2" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="440" height="280" fill="#030c18"/>
+            <!-- lab flask -->
+            <path d="M160,60 L160,130 L100,210 L340,210 L280,130 L280,60 Z" fill="none" stroke="#1a8fff" stroke-width="1.5" stroke-opacity=".4"/>
+            <path d="M160,130 L100,210 L340,210 L280,130 Z" fill="#1a8fff" opacity=".06"/>
+            <!-- bubbles inside -->
+            <circle cx="180" cy="165" r="8" fill="#00c9a7" opacity=".35"/>
+            <circle cx="220" cy="180" r="5" fill="#00d4ff" opacity=".3"/>
+            <circle cx="250" cy="160" r="10" fill="#00c9a7" opacity=".25"/>
+            <circle cx="200" cy="145" r="4" fill="#1a8fff" opacity=".4"/>
+            <!-- flask neck -->
+            <rect x="185" y="40" width="70" height="28" rx="3" fill="none" stroke="#1a8fff" stroke-opacity=".4" stroke-width="1.5"/>
+            <rect x="195" y="36" width="50" height="10" rx="2" fill="#1a8fff" opacity=".2"/>
+            <text x="220" y="260" text-anchor="middle" font-family="monospace" font-size="8" fill="#00d4ff" opacity=".35" letter-spacing="2">LABORATORIO</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="timeline rv rv-d3">
+          <div class="tl"><div class="tl-d" style="background:rgba(220,230,255,.3);color:rgba(220,230,255,.3)"></div><div><div class="tl-yr">Terzo anno</div><div class="tl-tx">Primo approccio alle scienze biologiche e all'anatomia. La curiosità per il corpo umano diventa passione vera.</div></div></div>
+          <div class="tl"><div class="tl-d" style="background:var(--blue);color:var(--blue)"></div><div><div class="tl-yr">PCTO</div><div class="tl-tx">In ospedale: triage, 118, manovre di salvataggio. La passione astratta diventa concreta e tangibile.</div></div></div>
+          <div class="tl"><div class="tl-d" style="background:var(--cyan);color:var(--cyan)"></div><div><div class="tl-yr">15 Maggio</div><div class="tl-tx">Cerimonia del Giuramento di Ippocrate — vecchio e nuovo ordinamento. Un momento di rara, intensa emozione.</div></div></div>
+          <div class="tl" style="border-bottom:none"><div class="tl-d" style="background:var(--yellow);color:var(--yellow);box-shadow:0 0 12px var(--yellow)"></div><div><div class="tl-yr">Prossimo passo</div><div class="tl-tx" style="color:var(--yellow);font-weight:500">Iscrizione alla Facoltà di Medicina e Chirurgia. Non un piano improvvisato: una vocazione.</div></div></div>
+        </div>
+        <div class="final-cta rv rv-d4">
+          <div class="final-cta-text">«Ogni gesto conta. Ogni secondo può salvare una vita. Questo è il motivo per cui voglio diventare medico.»</div>
+          <div class="final-cta-sub">La mia vocazione</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ogni Gesto Conta · La Forza di Soccorrere</span>
+  <span>Capolavoro · Esperienze Extrascolastiche</span>
+</footer>
+
+<!-- ══════ MODAL: CODICI TRIAGE ══════ -->
+<div id="modal-codici" style="display:none;position:fixed;inset:0;background:rgba(3,6,15,.92);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(8px)" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#07101f;border:1px solid rgba(26,143,255,.3);max-width:560px;width:90%;padding:44px;position:relative;box-shadow:0 0 60px rgba(26,143,255,.2)">
+    <button onclick="document.getElementById('modal-codici').style.display='none'" style="position:absolute;top:16px;right:20px;background:none;border:none;color:rgba(220,230,255,.3);font-size:22px;cursor:pointer;font-family:'DM Mono',monospace;transition:color .2s" onmouseover="this.style.color='#f0f4ff'" onmouseout="this.style.color='rgba(220,230,255,.3)'">✕</button>
+    <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:18px">Protocollo 118</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--white);margin-bottom:28px;line-height:1.1">Codici di <span style="color:var(--blue);font-style:italic">Intervento</span></h3>
+    <div style="display:flex;flex-direction:column;gap:0;border:1px solid rgba(26,143,255,.15)">
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid rgba(26,143,255,.12)">
+        <div style="width:14px;height:14px;border-radius:50%;background:#e0e0e0;flex-shrink:0;margin-top:3px;box-shadow:0 0 8px #e0e0e080"></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:#e0e0e0;text-transform:uppercase;margin-bottom:5px">Bianco — Non urgente</div><div style="font-size:13px;color:rgba(220,230,255,.55);line-height:1.7">Paziente senza condizioni di pericolo imminente. Casi minori che non richiedono intervento d'emergenza immediato.</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid rgba(26,143,255,.12)">
+        <div style="width:14px;height:14px;border-radius:50%;background:#4caf50;flex-shrink:0;margin-top:3px;box-shadow:0 0 8px #4caf5080"></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:#4caf50;text-transform:uppercase;margin-bottom:5px">Verde — Poco urgente</div><div style="font-size:13px;color:rgba(220,230,255,.55);line-height:1.7">Condizioni stabili ma che richiedono valutazione medica. Il paziente può attendere senza rischio immediato per la vita.</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-bottom:1px solid rgba(26,143,255,.12)">
+        <div style="width:14px;height:14px;border-radius:50%;background:#00c9a7;flex-shrink:0;margin-top:3px;box-shadow:0 0 8px #00c9a780"></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:#00c9a7;text-transform:uppercase;margin-bottom:5px">Giallo — Urgente</div><div style="font-size:13px;color:rgba(220,230,255,.55);line-height:1.7">Paziente in condizioni potenzialmente pericolose. Richiede un intervento rapido per evitare un peggioramento grave.</div></div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:16px;padding:18px 20px">
+        <div style="width:14px;height:14px;border-radius:50%;background:#ff3b3b;flex-shrink:0;margin-top:3px;box-shadow:0 0 8px #ff3b3b80"></div>
+        <div><div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:#ff3b3b;text-transform:uppercase;margin-bottom:5px">Rosso — Emergenza</div><div style="font-size:13px;color:rgba(220,230,255,.55);line-height:1.7">Pericolo di vita immediato. Massima priorità assoluta: ogni secondo è decisivo. Il team si mobilita all'istante.</div></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:rgba(220,230,255,.25);font-family:'DM Mono',monospace;margin-top:20px;letter-spacing:.1em">Il sistema di triage permette di allocare le risorse in modo razionale, garantendo che chi ha più bisogno riceva aiuto per primo.</p>
+  </div>
+</div>
+
+<script>
+// ── PARTICLES
+const pc=document.getElementById('particles');
+const cols=['rgba(26,143,255,.6)','rgba(0,212,255,.5)','rgba(0,201,167,.5)','rgba(255,255,255,.3)'];
+for(let i=0;i<28;i++){
+  const p=document.createElement('div');p.className='p';
+  const sz=Math.random()*4+1;
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*18+10}s;animation-delay:${Math.random()*12}s`;
+  pc.appendChild(p);
+}
+
+// ── NAV DOTS
+const sids=['s0','s1','s2','s3','s4','s5'];
+const labels=['Intro','PCTO','Passione','Ippocrate','Civica','Futuro'];
+const nd=document.getElementById('navDots');
+sids.forEach((id,i)=>{
+  const d=document.createElement('div');d.className='ndot'+(i===0?' active':'');
+  d.title=labels[i];d.onclick=()=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  nd.appendChild(d);
+});
+
+// ── CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.querySelectorAll('a,button,.pcard,.codice,.sbox,.img-card,.ipp-img,.q-block,.s4-img-svg,.final-cta').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+(function anim(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim)})();
+
+// ── PROGRESS + ACTIVE DOT
+const prog=document.getElementById('prog');
+const sEls=sids.map(id=>document.getElementById(id));
+const dots=nd.querySelectorAll('.ndot');
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY,total=document.body.scrollHeight-innerHeight;
+  prog.style.width=(sy/total*100)+'%';
+  const mid=sy+innerHeight/2;
+  let best=0;sEls.forEach((el,i)=>{if(el.offsetTop<=mid)best=i;});
+  dots.forEach((d,i)=>d.classList.toggle('active',i===best));
+},{passive:true});
+
+// ── SCROLL REVEAL
+const rvEls=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.1});
+rvEls.forEach(el=>obs.observe(el));
+
+// ── PARALLAX
+const pxEls=document.querySelectorAll('[data-px]');
+window.addEventListener('scroll',()=>{
+  const sy=window.scrollY;
+  pxEls.forEach(el=>{
+    const sp=parseFloat(el.dataset.px);
+    const rect=el.parentElement.getBoundingClientRect();
+    const off=(innerHeight/2-rect.top-rect.height/2)*sp;
+    el.style.transform=`translateY(${off}px)`;
+  });
+},{passive:true});
+
+// ── CODICE CLICK PULSE
+document.querySelectorAll('.codice').forEach(c=>{
+  c.addEventListener('click',()=>{
+    c.classList.add('pulse');
+    setTimeout(()=>c.classList.remove('pulse'),600);
+  });
+});
+</script>
+</body>
+</html>
